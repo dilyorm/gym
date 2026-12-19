@@ -335,7 +335,7 @@
         '<div class="hero-thumbs">' + day.items.map(function (it) { return thumb(X(it.ex)); }).join('') + '</div>' +
         '<ul class="hero-list">' + day.items.map(function (it) {
           var ex = X(it.ex), sg = suggest(it.ex, it);
-          return '<li><span>' + esc(ex.name) + '</span><span class="muted">' + it.sets + ' × ' + range(it.lo, it.hi) + (sg.w != null ? ' · ' + fmtW(sg.w) + ' kg' : '') + '</span></li>';
+          return '<li><span>' + esc(ex.name) + '</span><span class="muted">' + it.sets + ' × ' + range(it.lo, it.hi) + (sg.w != null ? ' · ' + fmtW(sg.w) + ' kg' + (ex.perSide ? '/side' : '') : '') + '</span></li>';
         }).join('') + '</ul>' +
         (planned ? '' : '<div class="hint neutral"><span>Weights come from your Dec 17–18 log. Tap ✓ after each set; the rest timer starts on its own.</span></div>') +
         '<div class="row"><button class="btn lg accent" style="flex:1" data-act="start" data-d="' + ni + '">Start workout</button><button class="btn lg ghost" data-act="pickDay">Other</button></div></section>';
@@ -410,7 +410,7 @@
     var hot = sg.kind === 'up' || sg.kind === 'jump';
     var arrow = { up: '↑', jump: '↑', down: '↓', keep: '→', 'new': '★' }[sg.kind] || '•';
     return '<section class="wx' + (e.open ? ' open' : '') + (all ? ' done' : '') + '" data-wx="' + i + '">' +
-      '<button class="wx-head" data-act="wxToggle" data-i="' + i + '">' + thumb(ex) + '<span class="grow"><span class="name">' + esc(ex.name) + '</span><span class="meta">' + n + ' × ' + range(e.lo, e.hi) + ' reps' + (sg.w != null ? ' · ' + fmtW(sg.w) + ' kg' : '') + '</span></span><span class="count">' + (all ? '✓ Done' : dn + '/' + n) + '</span></button>' +
+      '<button class="wx-head" data-act="wxToggle" data-i="' + i + '">' + thumb(ex) + '<span class="grow"><span class="name">' + esc(ex.name) + '</span><span class="meta">' + n + ' × ' + range(e.lo, e.hi) + ' reps' + (sg.w != null ? ' · ' + fmtW(sg.w) + ' kg' + (ex.perSide ? '/side' : '') : '') + '</span></span><span class="count">' + (all ? '✓ Done' : dn + '/' + n) + '</span></button>' +
       '<div class="wx-body"><div class="wx-top">' + anim(ex) + '<div>' +
       '<div class="target"><span class="tag">' + range(e.lo, e.hi) + ' reps</span><span class="tag">' + esc(e.rir) + ' reps left in the tank</span><span class="tag">Rest ' + fmtClock(ex.rest) + '</span>' + (ex.perSide ? '<span class="tag">kg per side</span>' : '') + '</div>' +
       (sg.note ? '<div class="hint' + (hot ? '' : ' neutral') + '"><b>' + arrow + '</b><span>' + esc(sg.note) + '</span></div>' : '') +
@@ -699,7 +699,7 @@
     S.active = null;
     save();
     keepAwake(false);
-    location.hash = '#/today';
+    history.replaceState(null, '', '#/today');
     render();
     var nd = S.program.days[nextDayIdx()];
     openSheet('<h3>Workout saved</h3><p class="muted">' + esc(sess.name) + ' · ' + fmtDate(sess.date) + (skipped ? ' · ' + skipped + ' planned set' + (skipped > 1 ? 's' : '') + ' skipped' : '') + '</p>' +

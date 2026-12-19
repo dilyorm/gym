@@ -359,3 +359,5 @@ details.cues-d .cues { margin-top: 8px; font-size: 14px; }
 }
 .hist-table td:last-child { white-space: nowrap; }
 input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--accent); }
+
+.wx .sets { max-width: 600px; }
