@@ -1188,6 +1188,13 @@
       save(); handlePick(id);
     }
   });
+  // Another tab saved: take its state so this tab never writes an older copy back.
+  window.addEventListener('storage', function (e) {
+    if (e.key !== KEY || !e.newValue) return;
+    clearTimeout(saveT);
+    S = load();
+    render();
+  });
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState !== 'visible') return;
     updateRest();
