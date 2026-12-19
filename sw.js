@@ -1,7 +1,7 @@
 /* Offline support: pages network-first, exercise photos cache-first. */
-var CACHE = 'dgym-v3';
+var CACHE = 'dgym-v4';
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(['./', 'index.html', 'styles.css?v=3', 'data.js?v=3', 'app.js?v=3', 'icon.svg']); }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(['./', 'index.html', 'styles.css?v=4', 'data.js?v=4', 'app.js?v=4', 'icon.svg']); }).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); }));

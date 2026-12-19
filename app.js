@@ -359,7 +359,7 @@
     var prs = allPRs().slice(-4).reverse();
     var prCard = '<section class="card"><h3>Recent records</h3>' + (prs.length ? '<div style="margin-top:6px">' + prs.map(function (p) {
       var ex = X(p.ex);
-      return '<a class="list-row" href="#/ex/' + p.ex + '">' + thumb(ex) + '<div class="grow"><div class="t">' + esc(ex.name) + '</div><div class="s">' + (ex.bw ? p.r + ' reps' : fmtW(p.w) + ' kg × ' + p.r + ' · est. max ' + Math.round(p.m) + ' kg') + '</div></div><span class="tag accent">' + fmtDate(p.date) + '</span></a>';
+      return '<a class="list-row" href="#/ex/' + p.ex + '">' + thumb(ex) + '<div class="grow"><div class="t">' + esc(ex.name) + '</div><div class="s">' + (ex.bw ? p.r + ' reps' : fmtW(p.w) + ' kg' + (ex.perSide ? '/side' : '') + ' × ' + p.r + ' · est. max ' + Math.round(p.m) + ' kg') + '</div></div><span class="tag accent">' + fmtDate(p.date) + '</span></a>';
     }).join('') + '</div>' : '<p class="muted small" style="margin-top:6px">Beat a previous best and it shows up here.</p>') + '</section>';
 
     var recent = sorted().slice(-3).reverse();
@@ -704,7 +704,7 @@
     var nd = S.program.days[nextDayIdx()];
     openSheet('<h3>Workout saved</h3><p class="muted">' + esc(sess.name) + ' · ' + fmtDate(sess.date) + (skipped ? ' · ' + skipped + ' planned set' + (skipped > 1 ? 's' : '') + ' skipped' : '') + '</p>' +
       '<div class="summary-big">' + tile('Time', fmtDur(sess.end - sess.start).replace(' min', '<small>min</small>')) + tile('Sets', setsOf(sess)) + tile('Volume', fmtVol(volumeOf(sess))) + '</div>' +
-      (prs.length ? '<p class="eyebrow">New records</p>' + prs.map(function (p) { var ex = X(p.ex); return '<div class="list-row">' + thumb(ex) + '<div class="grow"><div class="t">' + esc(ex.name) + '</div><div class="s">' + (ex.bw ? p.r + ' reps' : fmtW(p.w) + ' kg × ' + p.r) + '</div></div><span class="tag accent">PR</span></div>'; }).join('') : '<p class="muted small">No records this time. Matching last time still counts: add a rep next time.</p>') +
+      (prs.length ? '<p class="eyebrow">New records</p>' + prs.map(function (p) { var ex = X(p.ex); return '<div class="list-row">' + thumb(ex) + '<div class="grow"><div class="t">' + esc(ex.name) + '</div><div class="s">' + (ex.bw ? p.r + ' reps' : fmtW(p.w) + ' kg' + (ex.perSide ? '/side' : '') + ' × ' + p.r) + '</div></div><span class="tag accent">PR</span></div>'; }).join('') : '<p class="muted small">No records this time. Matching last time still counts: add a rep next time.</p>') +
       (nd ? '<p class="muted" style="margin-top:14px">Next time: <b>' + esc(nd.name) + '</b>. Give the same muscles 48 hours.</p>' : '') +
       '<button class="btn lg block" style="margin-top:16px" data-act="closeSheet">Done</button>');
   }
@@ -856,7 +856,8 @@
     var W = Math.max(240, el.clientWidth), H = sp.h || 190, L = 38, R = 14, T = 12, B = 26;
     var ys = pts.map(function (p) { return p.y; });
     var lo = Math.min.apply(null, ys), hi = Math.max.apply(null, ys);
-    if (lo === hi) { lo -= Math.max(1, Math.abs(lo) * 0.08); hi += Math.max(1, Math.abs(hi) * 0.08); }
+    var minSpan = Math.max(2, Math.abs(hi) * 0.12);
+    if (hi - lo < minSpan) { var mid = (hi + lo) / 2; lo = mid - minSpan / 2; hi = mid + minSpan / 2; if (lo < 0 && Math.min.apply(null, ys) >= 0) { hi -= lo; lo = 0; } }
     var padY = (hi - lo) * 0.12;
     var ticks = niceTicks(lo - padY, hi + padY, 4);
     var y0 = ticks[0], y1 = ticks[ticks.length - 1];
